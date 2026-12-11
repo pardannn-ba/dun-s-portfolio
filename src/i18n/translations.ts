@@ -95,46 +95,25 @@ export const en = {
       "I’m still early in this, and I like it that way. Everything here is something I built to learn something, and I try to write down what each one taught me.",
     portraitAlt: (name: string) => `Portrait of ${name}`,
     journeyLabel: "$ git log --graph",
-    journeyTitle: "How I got here.",
+    journeyTitle: "Where My Journey Began",
     journeyBody:
-      "Not a straight line. The fundamentals live on main, with a couple of branches for the things I couldn’t stop poking at.",
+      "Three schools, three chapters that shaped how I learn, grow, and build.",
     branchNotes: {
-      main: "the fundamentals",
-      "creative-coding": "play",
-      "3d": "still growing",
+      main: "education journey",
+      "boarding-school": "independence & faith",
     } satisfies Record<BranchName, string>,
     commits: {
-      a1f3c0e: {
-        message: "init: view-source on everything",
-        body: "It started with right-click, View Source and a lot of confusion. My first page had a scrolling banner and a background bright enough to hurt. It was terrible. I was hooked.",
+      sd: {
+        message: "Elementary School — SDIT Annisa Cikarang Selatan",
+        body: "SDIT Annisa Cikarang Selatan was where my educational journey began after kindergarten. Here, I learned the fundamentals of knowledge while developing an understanding of religious values that became part of my daily life.",
       },
-      b72d914: {
-        message: "feat: javascript, finally",
-        body: "Buttons that did things. A to-do list, then another to-do list, then a calculator that mostly calculated.",
+      smp: {
+        message: "Junior High School — Pondok Pesantren Al Izzah Setu",
+        body: "At Pondok Pesantren Al Izzah Setu, I deepened my religious knowledge while learning to become more independent. The boarding school environment taught me discipline, responsibility, time management, and the importance of living and growing together with others.",
       },
-      c08e5aa: {
-        message: "feat(play): first canvas sketch",
-        body: "Found creative coding. Circles that followed my mouse felt like magic, and I'm not sure I ever recovered.",
-      },
-      d4419bf: {
-        message: "refactor: learn the fundamentals properly",
-        body: "Went back for what I'd skipped: semantic HTML, the cascade, accessibility, and how a browser actually paints a frame.",
-      },
-      e9a07c2: {
-        message: "feat(3d): hello, cube",
-        body: "Three.js, a spinning cube, then lights, then an unreasonable number of evenings spent on a single soft shadow.",
-      },
-      f35b1d8: {
-        message: "feat: typescript + react",
-        body: "Types turned \"I hope this works\" into \"I know why it works\". Components changed how I think about interfaces.",
-      },
-      "07cc4e1": {
-        message: "merge: play into craft",
-        body: "Stopped treating experiments and \"real\" projects as separate things. The interfaces I like best have a bit of both.",
-      },
-      HEAD: {
-        message: "wip: whatever comes next",
-        body: "Right now that's shaders, design systems, and writing things down as I learn them. The 3D branch is still open.",
+      sma: {
+        message: "Senior High School — Sekolah Developer Indonesia",
+        body: "At Sekolah Developer Indonesia, I began exploring the world of information technology, especially programming and web development. I learned technologies such as HTML, CSS, and JavaScript while discovering how ideas can be transformed into digital creations. This is where my passion for technology continued to grow.",
       },
     } satisfies Record<CommitId, { message: string; body: string }>,
     skillsEyebrow: "Skills & tools",
@@ -598,46 +577,25 @@ export const id: Dictionary = {
       "Saya masih baru di bidang ini, dan saya suka begitu. Semua yang ada di sini saya buat untuk mempelajari sesuatu, dan saya mencatat apa yang diajarkan tiap proyek kepada saya.",
     portraitAlt: (name: string) => `Potret ${name}`,
     journeyLabel: "$ git log --graph",
-    journeyTitle: "Bagaimana saya sampai di sini.",
+    journeyTitle: "Di Mana Perjalanan Saya Dimulai",
     journeyBody:
-      "Bukan jalur lurus. Dasar-dasarnya ada di main, dengan beberapa cabang untuk hal-hal yang terus saya utak-atik.",
+      "Tiga sekolah, tiga bab yang membentuk cara saya belajar, bertumbuh, dan berkarya.",
     branchNotes: {
-      main: "dasar-dasarnya",
-      "creative-coding": "bereksperimen",
-      "3d": "masih berkembang",
+      main: "perjalanan pendidikan",
+      "boarding-school": "kemandirian & iman",
     },
     commits: {
-      a1f3c0e: {
-        message: "init: lihat-source pada semuanya",
-        body: "Semuanya bermula dari klik kanan, View Source, dan banyak kebingungan. Halaman pertama saya punya spanduk berjalan dan latar yang terang sampai menyilaukan. Buruk sekali. Saya pun ketagihan.",
+      sd: {
+        message: "Sekolah Dasar — SDIT Annisa Cikarang Selatan",
+        body: "SDIT Annisa Cikarang Selatan adalah tempat perjalanan pendidikan saya dimulai setelah taman kanak-kanak. Di sini, saya mempelajari dasar-dasar ilmu pengetahuan sekaligus menumbuhkan pemahaman nilai-nilai agama yang menjadi bagian dari kehidupan sehari-hari.",
       },
-      b72d914: {
-        message: "feat: javascript, akhirnya",
-        body: "Tombol yang benar-benar melakukan sesuatu. Daftar tugas, lalu daftar tugas lagi, dan kalkulator yang kebanyakan menghitung dengan benar.",
+      smp: {
+        message: "Sekolah Menengah Pertama — Pondok Pesantren Al Izzah Setu",
+        body: "Di Pondok Pesantren Al Izzah Setu, saya memperdalam ilmu agama sekaligus belajar menjadi lebih mandiri. Lingkungan pesantren mengajarkan saya kedisiplinan, tanggung jawab, manajemen waktu, dan pentingnya hidup serta bertumbuh bersama orang lain.",
       },
-      c08e5aa: {
-        message: "feat(play): sketsa canvas pertama",
-        body: "Lalu saya menemukan creative coding. Lingkaran yang mengikuti mouse terasa seperti sihir, dan saya tidak yakin pernah pulih darinya.",
-      },
-      d4419bf: {
-        message: "refactor: pelajari dasar-dasarnya dengan benar",
-        body: "Saya kembali ke hal-hal yang saya lewatkan: HTML semantik, kaskade, aksesibilitas, dan cara browser benar-benar menggambar sebuah frame.",
-      },
-      e9a07c2: {
-        message: "feat(3d): halo, kubus",
-        body: "Three.js, kubus berputar, lalu pencahayaan, lalu sejumlah malam yang tidak masuk akal yang dihabiskan untuk satu bayangan lembut.",
-      },
-      f35b1d8: {
-        message: "feat: typescript + react",
-        body: "Tipe mengubah “saya harap ini berhasil” menjadi “saya tahu kenapa ini berhasil”. Komponen mengubah cara saya memikirkan antarmuka.",
-      },
-      "07cc4e1": {
-        message: "merge: main ke dalam keterampilan",
-        body: "Saya berhenti memisahkan eksperimen dan proyek “serius”. Antarmuka yang paling saya sukai memuat keduanya.",
-      },
-      HEAD: {
-        message: "wip: apa pun yang menyusul",
-        body: "Saat ini itu shader, sistem desain, dan menulis apa yang saya pelajari. Cabang 3D masih terbuka.",
+      sma: {
+        message: "Sekolah Menengah Atas — Sekolah Developer Indonesia",
+        body: "Di Sekolah Developer Indonesia, saya mulai menjelajahi dunia teknologi informasi, terutama pemrograman dan pengembangan web. Saya mempelajari teknologi seperti HTML, CSS, dan JavaScript sambil menemukan bagaimana ide dapat diubah menjadi karya digital. Di sinilah minat saya pada teknologi terus bertumbuh.",
       },
     },
     skillsEyebrow: "Keahlian & alat",

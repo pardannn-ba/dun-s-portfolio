@@ -9,25 +9,15 @@ import type { Accent } from "@/lib/palette";
 /* Learning journey, told as a git graph                             */
 /* ---------------------------------------------------------------- */
 
-export const BRANCH_NAMES = ["main", "creative-coding", "3d"] as const;
+export const BRANCH_NAMES = ["main", "boarding-school"] as const;
 export type BranchName = (typeof BRANCH_NAMES)[number];
 
 export const BRANCHES: { lane: number; name: BranchName }[] = [
   { lane: 0, name: "main" },
-  { lane: 1, name: "creative-coding" },
-  { lane: 2, name: "3d" },
+  { lane: 1, name: "boarding-school" },
 ];
 
-export const COMMIT_IDS = [
-  "a1f3c0e",
-  "b72d914",
-  "c08e5aa",
-  "d4419bf",
-  "e9a07c2",
-  "f35b1d8",
-  "07cc4e1",
-  "HEAD",
-] as const;
+export const COMMIT_IDS = ["sd", "smp", "sma"] as const;
 export type CommitId = (typeof COMMIT_IDS)[number];
 
 export interface Commit {
@@ -48,30 +38,17 @@ export interface Commit {
 }
 
 export const journey: Commit[] = [
-  { id: "a1f3c0e", hash: "a1f3c0e", lane: 0, top: [], bottom: [0], branch: "main" },
-  { id: "b72d914", hash: "b72d914", lane: 0, top: [0], bottom: [0] },
+  { id: "sd", hash: "01", lane: 0, top: [], bottom: [0], branch: "main" },
   {
-    id: "c08e5aa",
-    hash: "c08e5aa",
+    id: "smp",
+    hash: "02",
     lane: 1,
     top: [0],
     bottom: [0, 1],
     curveFrom: 0,
-    branch: "creative-coding",
+    branch: "boarding-school",
   },
-  { id: "d4419bf", hash: "d4419bf", lane: 0, top: [0, 1], bottom: [0, 1] },
-  {
-    id: "e9a07c2",
-    hash: "e9a07c2",
-    lane: 2,
-    top: [0, 1],
-    bottom: [0, 1, 2],
-    curveFrom: 0,
-    branch: "3d",
-  },
-  { id: "f35b1d8", hash: "f35b1d8", lane: 0, top: [0, 1, 2], bottom: [0, 1, 2] },
-  { id: "07cc4e1", hash: "07cc4e1", lane: 0, top: [0, 2], bottom: [0, 2], curveFrom: 1 },
-  { id: "HEAD", hash: "HEAD", lane: 0, top: [0, 2], bottom: [], tips: [2], head: true },
+  { id: "sma", hash: "HEAD", lane: 0, top: [0, 1], bottom: [], curveFrom: 1, head: true },
 ];
 
 /* ---------------------------------------------------------------- */
