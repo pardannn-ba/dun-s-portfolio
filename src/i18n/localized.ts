@@ -23,6 +23,7 @@ export interface LocalizedProject extends Project {
   kindLabel: string;
   sections: { heading: string; body: string }[];
   live?: { label: string; to: string };
+  thumbnailUrl?: string;
 }
 
 export interface LocalizedCommit extends Commit {

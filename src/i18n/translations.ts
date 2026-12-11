@@ -304,6 +304,7 @@ export const en = {
     liveAria: (title: string) => `of ${title}`,
     technologiesAria: "Technologies",
     cursorLabel: "Open",
+    viewDetail: "View details",
   },
   notFound: {
     eyebrow: "404",
@@ -784,6 +785,7 @@ export const id: Dictionary = {
     liveAria: (title: string) => `dari ${title}`,
     technologiesAria: "Teknologi",
     cursorLabel: "Buka",
+    viewDetail: "Lihat detail",
   },
   notFound: {
     eyebrow: "404",

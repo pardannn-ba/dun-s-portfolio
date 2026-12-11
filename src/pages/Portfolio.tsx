@@ -5,28 +5,17 @@ import { keyClass } from "@/components/Key";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Headline, Reveal } from "@/components/Reveal";
 import { PROJECT_KINDS, type ProjectKind } from "@/data/projects";
-import { useProjects } from "@/i18n/localized";
 import { useI18n } from "@/lib/i18n";
-import { cn } from "@/utils/cn";
+import { useCmsProjects } from "@/lib/useCmsProjects";
 
 type Filter = "all" | ProjectKind;
 const FILTERS: Filter[] = ["all", ...PROJECT_KINDS];
-
-/** Asymmetric rhythm: wide/narrow pairs, with the narrow card dropped lower. */
-const SPANS = [
-  "md:col-span-7",
-  "md:col-span-5 md:mt-28",
-  "md:col-span-5",
-  "md:col-span-7",
-  "md:col-span-7",
-  "md:col-span-5 md:mt-28",
-];
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Portfolio() {
   const { content } = useI18n();
-  const allProjects = useProjects();
+  const { projects: allProjects } = useCmsProjects();
   const [filter, setFilter] = useState<Filter>("all");
   const visible = filter === "all" ? allProjects : allProjects.filter((project) => project.kind === filter);
   const count = (f: Filter) =>
@@ -79,17 +68,16 @@ export function Portfolio() {
       </section>
 
       <section className="container-x mt-14 md:mt-20" aria-label={content.portfolio.projectsAria}>
-        <div className="grid gap-x-8 gap-y-16 md:grid-cols-12">
+        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
           <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project, i) => (
+            {visible.map((project) => (
               <motion.div
                 key={project.slug}
                 layout
-                className={cn(SPANS[i % SPANS.length])}
-                initial={{ opacity: 0, scale: 0.94 }}
+                initial={{ opacity: 0, scale: 0.96 }}
                 animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.94 }}
-                transition={{ duration: 0.45, ease: EASE }}
+                exit={{ opacity: 0, scale: 0.96 }}
+                transition={{ duration: 0.35, ease: EASE }}
               >
                 <Reveal>
                   <ProjectCard project={project} />

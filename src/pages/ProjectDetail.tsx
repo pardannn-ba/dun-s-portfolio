@@ -9,10 +9,10 @@ import { Magnetic } from "@/components/Magnetic";
 import { ProjectArt } from "@/components/ProjectArt";
 import { Headline, Reveal } from "@/components/Reveal";
 import { Tilt } from "@/components/Tilt";
-import { useProjects } from "@/i18n/localized";
 import { useI18n } from "@/lib/i18n";
 import { Link } from "@/lib/router";
 import { useTheme } from "@/lib/theme";
+import { useCmsProject, useCmsProjects } from "@/lib/useCmsProjects";
 import { NotFound } from "./NotFound";
 
 interface ProjectDetailProps {
@@ -22,8 +22,8 @@ interface ProjectDetailProps {
 }
 
 export function ProjectDetail({ slug, focusDemo }: ProjectDetailProps) {
-  const projects = useProjects();
-  const project = projects.find((item) => item.slug === slug);
+  const { projects } = useCmsProjects();
+  const { project, loading } = useCmsProject(slug);
   const { content } = useI18n();
   const { theme } = useTheme();
   const demoRef = useRef<HTMLElement>(null);
@@ -39,9 +39,13 @@ export function ProjectDetail({ slug, focusDemo }: ProjectDetailProps) {
     return () => window.clearTimeout(id);
   }, [focusDemo, slug]);
 
-  if (!project) return <NotFound />;
+  if (!project) {
+    if (loading) return <div className="container-x pt-20 text-muted">Loading…</div>;
+    return <NotFound />;
+  }
 
-  const next = projects[(projects.findIndex((item) => item.slug === slug) + 1) % projects.length];
+  const projectIndex = projects.findIndex((item) => item.slug === slug);
+  const next = projects.length > 0 ? projects[(Math.max(projectIndex, 0) + 1) % projects.length] : project;
   const copy = content.projectDetail;
 
   return (
@@ -86,7 +90,15 @@ export function ProjectDetail({ slug, focusDemo }: ProjectDetailProps) {
             max={4}
             className="group relative aspect-[4/3] overflow-hidden rounded-[2rem] bg-accent shadow-[0_12px_0_var(--accent-deep)] sm:aspect-[16/9] lg:aspect-[21/9]"
           >
-            <ProjectArt id={project.art} fit="contain" className="absolute inset-0 h-full w-full" />
+            {project.thumbnailUrl ? (
+              <img
+                src={project.thumbnailUrl}
+                alt={project.title}
+                className="absolute inset-0 h-full w-full object-cover"
+              />
+            ) : (
+              <ProjectArt id={project.art} fit="contain" className="absolute inset-0 h-full w-full" />
+            )}
             <span className="glare" aria-hidden="true" />
           </Tilt>
         </Reveal>

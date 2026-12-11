@@ -29,6 +29,7 @@ export type Route =
   | { name: "portfolio" }
   | { name: "project"; slug: string; demo: boolean }
   | { name: "contact" }
+  | { name: "admin" }
   | { name: "notfound" };
 
 export interface PageDef {
@@ -60,11 +61,11 @@ export function parsePath(path: string): Route {
     if (parts[0] === "about") return { name: "about" };
     if (parts[0] === "portfolio") return { name: "portfolio" };
     if (parts[0] === "contact") return { name: "contact" };
+    if (parts[0] === "admin") return { name: "admin" };
   }
   if (parts[0] === "portfolio" && (parts.length === 2 || (parts.length === 3 && parts[2] === "demo"))) {
-    if (projects.some((p) => p.slug === parts[1])) {
-      return { name: "project", slug: parts[1], demo: parts.length === 3 };
-    }
+    // Accept any slug; ProjectDetail resolves existence (supports CMS-added projects).
+    return { name: "project", slug: parts[1], demo: parts.length === 3 };
   }
   return { name: "notfound" };
 }
@@ -80,6 +81,9 @@ export function routeMeta(route: Route, content: Dictionary): RouteMeta {
       accent: project?.accent ?? "lilac",
       section: "portfolio",
     };
+  }
+  if (route.name === "admin") {
+    return { title: "Admin", label: "Admin", kbd: "A", accent: "mint", section: null };
   }
   if (route.name === "notfound") {
     const label = content.notFound.metaLabel;
@@ -108,9 +112,16 @@ interface RouterValue {
 const RouterContext = createContext<RouterValue | null>(null);
 
 function readPath(): string {
-  const raw = window.location.hash.slice(1);
-  if (!raw.startsWith("/")) return "/";
-  return raw.replace(/\/+$/, "") || "/";
+  const hash = window.location.hash.slice(1);
+  if (hash.startsWith("/")) return hash.replace(/\/+$/, "") || "/";
+
+  // Fallback for direct path access (e.g. /admin) when no hash is present.
+  const pathname = window.location.pathname || "/";
+  if (pathname !== "/" && !pathname.endsWith(".html")) {
+    const clean = pathname.replace(/\/+$/, "") || "/";
+    return clean.startsWith("/") ? clean : `/${clean}`;
+  }
+  return "/";
 }
 
 export function RouterProvider({ children }: { children: ReactNode }) {
@@ -123,6 +134,15 @@ export function RouterProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     pathRef.current = path;
   }, [path]);
+
+  // Normalize direct-path visits (e.g. /admin) to hash routing.
+  useEffect(() => {
+    const hash = window.location.hash.slice(1);
+    if (!hash.startsWith("/") && pathRef.current !== "/") {
+      window.history.replaceState(null, "", `/#${pathRef.current}`);
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   useEffect(() => {
     const onHash = () => setPath(readPath());

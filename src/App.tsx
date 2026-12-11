@@ -16,6 +16,7 @@ import { PAGES, RouterProvider, useRouter, type Route } from "@/lib/router";
 import { ShortcutsProvider, shouldIgnoreKey, useShortcuts } from "@/lib/shortcuts";
 import { ThemeProvider, useTheme } from "@/lib/theme";
 import { About } from "@/pages/About";
+import { Admin } from "@/pages/Admin";
 import { Contact } from "@/pages/Contact";
 import { Home } from "@/pages/Home";
 import { NotFound } from "@/pages/NotFound";
@@ -34,6 +35,8 @@ function Page({ route }: { route: Route }) {
       return <ProjectDetail slug={route.slug} focusDemo={route.demo} />;
     case "contact":
       return <Contact />;
+    case "admin":
+      return <Admin />;
     default:
       return <NotFound />;
   }

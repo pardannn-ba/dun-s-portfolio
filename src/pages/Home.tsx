@@ -7,7 +7,8 @@ import { Magnetic } from "@/components/Magnetic";
 import { ProjectCard } from "@/components/ProjectCard";
 import { Headline, Reveal } from "@/components/Reveal";
 import { profile } from "@/data/profile";
-import { usePages, useProjects } from "@/i18n/localized";
+import { usePages } from "@/i18n/localized";
+import { useCmsProjects } from "@/lib/useCmsProjects";
 import { useI18n } from "@/lib/i18n";
 import { COLORWAYS, emitPadPress, type PadTarget } from "@/lib/pad";
 import { Link, useRouter } from "@/lib/router";
@@ -29,7 +30,7 @@ export function Home() {
   const { enabled: shortcuts } = useShortcuts();
   const { content } = useI18n();
   const pages = usePages();
-  const projects = useProjects();
+  const { projects } = useCmsProjects();
   const [colorway, setColorway] = useState(0);
 
   const featured = projects.filter((project) => project.featured);
