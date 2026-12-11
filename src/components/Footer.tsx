@@ -25,6 +25,11 @@ export function Footer() {
           <p className="mt-4 max-w-[40ch] text-[0.95rem] text-muted">
             {content.footer.builtBy(profile.name)}
           </p>
+          <p className="mt-6">
+            <a className="link font-mono text-[0.78rem] text-muted" href="#/admin">
+              Admin Login
+            </a>
+          </p>
         </div>
 
         <div className="md:col-span-4">
