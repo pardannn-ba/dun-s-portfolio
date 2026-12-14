@@ -263,7 +263,7 @@ export const en = {
       },
       sending: "Sending…",
       send: "Send message",
-      mailtoNote: "Opens a ready-to-send draft in your email app. Nothing is stored on this site.",
+      mailtoNote: "Your message is sent directly from this form. Nothing is stored on this site.",
       failed: (email: string) =>
         `That didn’t send — the connection dropped or the form service is down. Your message is still here: try again, or email ${email} directly.`,
       done: {
@@ -744,7 +744,7 @@ export const id: Dictionary = {
       },
       sending: "Mengirim…",
       send: "Kirim pesan",
-      mailtoNote: "Membuka draf siap kirim di aplikasi email Anda. Tidak ada yang disimpan di situs ini.",
+      mailtoNote: "Pesanmu dikirim langsung dari formulir ini. Tidak ada yang disimpan di situs ini.",
       failed: (email: string) =>
         `Pesan gagal dikirim — koneksi terputus atau layanan formulir sedang bermasalah. Pesan Anda masih tersimpan di sini: coba lagi, atau kirim email langsung ke ${email}.`,
       done: {

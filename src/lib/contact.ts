@@ -1,17 +1,14 @@
 import { profile } from "@/data/profile";
 import type { Dictionary } from "@/i18n/translations";
+import { supabase } from "@/lib/supabase";
 
 /**
  * Contact form logic, kept apart from the UI. Messages come from the active
  * language's dictionary so validation is never left in English.
  *
- * There is no server behind this site. By default a valid message is handed
- * to the visitor's own email app as a ready-to-send draft. To send from the
- * page instead, set CONTACT_ENDPOINT to any service that accepts a JSON POST
- * (Formspree, Basin, your own function…) — the form will use it automatically.
+ * Messages are sent via a Supabase Edge Function (`send-contact`) which uses
+ * Resend on the server. No email secrets are stored in the frontend.
  */
-export const CONTACT_ENDPOINT = "";
-
 export const TOPICS = ["project", "feedback", "hi"] as const;
 export type TopicId = (typeof TOPICS)[number];
 
@@ -20,6 +17,8 @@ export interface ContactValues {
   email: string;
   topic: TopicId;
   message: string;
+  /** Honeypot field for basic spam protection. Must be left empty by humans. */
+  website: string;
 }
 
 export type ContactField = "name" | "email" | "message";
@@ -77,18 +76,33 @@ export function buildMailto(values: ContactValues, subject: string): string {
 
 export type SendResult = "sent" | "draft";
 
-/** Sends via CONTACT_ENDPOINT when configured, otherwise opens a draft in the visitor's email app. */
+/** Sends the message through the Supabase Edge Function (Resend on the server). */
 export async function sendMessage(values: ContactValues, subject: string): Promise<SendResult> {
-  if (CONTACT_ENDPOINT) {
-    const response = await fetch(CONTACT_ENDPOINT, {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ ...values, name: values.name.trim(), email: values.email.trim() }),
-    });
-    if (!response.ok) throw new Error(`Contact endpoint responded with ${response.status}`);
-    return "sent";
+  if (!supabase) {
+    throw new Error("Supabase is not configured.");
   }
 
-  window.location.href = buildMailto(values, subject);
-  return "draft";
+  const payload = {
+    name: values.name.trim(),
+    email: values.email.trim(),
+    topic: values.topic,
+    message: values.message.trim(),
+    subject,
+    website: values.website, // honeypot
+  };
+
+  const { data, error } = await supabase.functions.invoke("send-contact", {
+    body: payload,
+  });
+
+  if (error) {
+    throw new Error(error.message || "Failed to send message.");
+  }
+
+  if (!data || data.ok !== true) {
+    const message = typeof data?.error === "string" ? data.error : "Failed to send message.";
+    throw new Error(message);
+  }
+
+  return "sent";
 }

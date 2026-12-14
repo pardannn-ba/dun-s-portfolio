@@ -5,7 +5,7 @@ import { accentVars } from "@/lib/palette";
 import { Link, useRouter } from "@/lib/router";
 import { keyClass } from "./Key";
 
-/** Wordmark plus a terminal-style path showing where you are. */
+/** Brand mark plus a terminal-style path showing where you are. */
 export function Header() {
   const { path } = useRouter();
   const { content, locale, toggleLocale } = useI18n();
@@ -13,17 +13,16 @@ export function Header() {
 
   return (
     <header className="container-x relative z-10 flex items-center justify-between gap-6 pt-5 md:pt-7">
-      <Link to="/" className="group flex items-center gap-3 rounded-xl" aria-label={content.header.homeAria(profile.name)}>
+      <Link to="/" className="group inline-flex rounded-xl" aria-label={content.header.homeAria(profile.name)}>
         <span
-          className="key key-accent h-10 w-10 font-display text-lg font-extrabold"
-          style={{ "--key-depth": "4px" } as CSSProperties}
+          className="key key-accent h-11 w-11 text-[1.7rem] font-extrabold leading-none md:h-12 md:w-12 md:text-[1.9rem]"
+          style={{
+            "--key-depth": "4px",
+            fontFamily: '"Bodoni Moda", ui-serif, Georgia, serif',
+          } as CSSProperties}
           aria-hidden="true"
         >
-          {profile.initials[0]}
-        </span>
-        <span className="leading-tight">
-          <span className="block font-display text-[1.05rem] font-bold tracking-tight">{profile.name}</span>
-          <span className="label block text-[0.66rem] text-muted">{content.profile.role}</span>
+          <span className="block translate-x-[0.02em] -translate-y-[0.01em]">F</span>
         </span>
       </Link>
 

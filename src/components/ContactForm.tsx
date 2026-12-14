@@ -21,7 +21,7 @@ import {
 import { copyText } from "@/lib/clipboard";
 import { cn } from "@/utils/cn";
 
-const INITIAL: ContactValues = { name: "", email: "", topic: TOPICS[0], message: "" };
+const INITIAL: ContactValues = { name: "", email: "", topic: TOPICS[0], message: "", website: "" };
 const FIELDS: ContactField[] = ["name", "email", "message"];
 
 type Status =
@@ -232,6 +232,19 @@ export function ContactForm() {
       <p id="contact-form-note" className="text-[0.9rem] text-muted">
         {form.note}
       </p>
+      {/* Honeypot field for basic spam protection (hidden from humans). */}
+      <div className="absolute left-[-9999px] top-auto h-0 w-0 overflow-hidden" aria-hidden="true">
+        <label htmlFor="contact-website">Website</label>
+        <input
+          id="contact-website"
+          name="website"
+          type="text"
+          tabIndex={-1}
+          autoComplete="off"
+          value={values.website}
+          onChange={(event) => change("website", event.target.value)}
+        />
+      </div>
       <div className="mt-6 grid gap-6 sm:grid-cols-2">
         <Field id="contact-name" label={form.nameLabel} error={errorFor("name")}>
           <input
