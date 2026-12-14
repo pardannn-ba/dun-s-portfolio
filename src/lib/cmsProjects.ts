@@ -1,4 +1,4 @@
-import { localizeProjects, type LocalizedProject } from "@/i18n/localized";
+import type { LocalizedProject } from "@/i18n/localized";
 import type { Dictionary } from "@/i18n/translations";
 import type { Locale } from "@/lib/i18n";
 import { supabase, isSupabaseConfigured } from "@/lib/supabase";
@@ -78,35 +78,30 @@ export function rowToLocalizedProject(row: CmsProjectRow, content: Dictionary, l
   };
 }
 
-export async function fetchPublishedProjects(content: Dictionary, lang: Locale): Promise<LocalizedProject[]> {
-  if (!isSupabaseConfigured || !supabase) return localizeProjects(content);
+export async function fetchPublishedProjects(content: Dictionary, lang: Locale): Promise<LocalizedProject[] | null> {
+  if (!isSupabaseConfigured || !supabase) return [];
   const { data, error } = await supabase
     .from("projects")
     .select("*")
     .eq("status", "published")
     .order("sort_order", { ascending: true })
     .order("created_at", { ascending: true });
-  if (error || !data) {
-    console.error("Failed to load projects from Supabase, falling back to local data:", error);
-    return localizeProjects(content);
+  if (error) {
+    console.error("Failed to load projects from Supabase:", error);
+    return null;
   }
-  return (data as CmsProjectRow[]).map((row) => rowToLocalizedProject(row, content, lang));
+  return ((data as CmsProjectRow[]) ?? []).map((row) => rowToLocalizedProject(row, content, lang));
 }
 
 export async function fetchProjectBySlug(slug: string, content: Dictionary, lang: Locale): Promise<LocalizedProject | undefined> {
-  if (!isSupabaseConfigured || !supabase) {
-    return localizeProjects(content).find((p) => p.slug === slug);
-  }
+  if (!isSupabaseConfigured || !supabase) return undefined;
   const { data, error } = await supabase
     .from("projects")
     .select("*")
     .eq("slug", slug)
     .eq("status", "published")
     .maybeSingle();
-  if (error || !data) {
-    // fallback to local (also covers the case where seeded local-only project is requested)
-    return localizeProjects(content).find((p) => p.slug === slug);
-  }
+  if (error || !data) return undefined;
   return rowToLocalizedProject(data as CmsProjectRow, content, lang);
 }
 

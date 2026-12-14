@@ -6,15 +6,17 @@ import { isSupabaseConfigured } from "@/lib/supabase";
 
 export function useCmsProjects() {
   const { content, locale } = useI18n();
-  const [projects, setProjects] = useState<LocalizedProject[]>(() => localizeProjects(content));
+  const [projects, setProjects] = useState<LocalizedProject[]>(() =>
+    isSupabaseConfigured ? [] : localizeProjects(content),
+  );
   const [loading, setLoading] = useState(isSupabaseConfigured);
 
   useEffect(() => {
     let cancelled = false;
-    // Always keep local data as the baseline (and update on locale change).
-    setProjects(localizeProjects(content));
 
     if (!isSupabaseConfigured) {
+      // No local built-in projects; keep portfolio empty unless CMS is configured.
+      setProjects(localizeProjects(content));
       setLoading(false);
       return;
     }
@@ -22,7 +24,12 @@ export function useCmsProjects() {
     setLoading(true);
     fetchPublishedProjects(content, locale)
       .then((data) => {
-        if (!cancelled) setProjects(data);
+        if (cancelled) return;
+        // If Supabase returns an empty list, show the empty state (no local fallback).
+        setProjects(data ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setProjects([]);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);
@@ -38,9 +45,10 @@ export function useCmsProjects() {
 
 export function useCmsProject(slug: string | undefined) {
   const { content, locale } = useI18n();
-  const [project, setProject] = useState<LocalizedProject | undefined>(() =>
-    slug ? localizeProjects(content).find((p) => p.slug === slug) : undefined,
-  );
+  const [project, setProject] = useState<LocalizedProject | undefined>(() => {
+    if (!slug || isSupabaseConfigured) return undefined;
+    return localizeProjects(content).find((p) => p.slug === slug);
+  });
   const [loading, setLoading] = useState(isSupabaseConfigured);
 
   useEffect(() => {
@@ -51,10 +59,9 @@ export function useCmsProject(slug: string | undefined) {
       return;
     }
 
-    // Local baseline
-    setProject(localizeProjects(content).find((p) => p.slug === slug));
-
     if (!isSupabaseConfigured) {
+      // No local built-in projects; only show CMS-backed content when configured.
+      setProject(localizeProjects(content).find((p) => p.slug === slug));
       setLoading(false);
       return;
     }
@@ -63,6 +70,9 @@ export function useCmsProject(slug: string | undefined) {
     fetchProjectBySlug(slug, content, locale)
       .then((data) => {
         if (!cancelled) setProject(data);
+      })
+      .catch(() => {
+        if (!cancelled) setProject(undefined);
       })
       .finally(() => {
         if (!cancelled) setLoading(false);

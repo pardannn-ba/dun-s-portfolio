@@ -68,7 +68,18 @@ export function localizePages(content: Dictionary): LocalizedPage[] {
 
 export function localizeProjects(content: Dictionary): LocalizedProject[] {
   return projects.map((project) => {
-    const copy = content.projects[project.slug];
+    const copy = (content.projects as Record<string, { status: string; tagline: string; summary: string; liveLabel: string; sections: { heading: string; body: string }[] } | undefined>)[project.slug];
+    if (!copy) {
+      return {
+        ...project,
+        status: "",
+        tagline: "",
+        summary: "",
+        kindLabel: content.portfolio.kinds[project.kind],
+        sections: [],
+        live: project.live ? { label: "Open", to: project.live.to } : undefined,
+      };
+    }
     return {
       ...project,
       status: copy.status,

@@ -15,7 +15,7 @@ const EASE = [0.22, 1, 0.36, 1] as const;
 
 export function Portfolio() {
   const { content } = useI18n();
-  const { projects: allProjects } = useCmsProjects();
+  const { projects: allProjects, loading } = useCmsProjects();
   const [filter, setFilter] = useState<Filter>("all");
   const visible = filter === "all" ? allProjects : allProjects.filter((project) => project.kind === filter);
   const count = (f: Filter) =>
@@ -68,24 +68,40 @@ export function Portfolio() {
       </section>
 
       <section className="container-x mt-14 md:mt-20" aria-label={content.portfolio.projectsAria}>
-        <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
-          <AnimatePresence mode="popLayout" initial={false}>
-            {visible.map((project) => (
-              <motion.div
-                key={project.slug}
-                layout
-                initial={{ opacity: 0, scale: 0.96 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.96 }}
-                transition={{ duration: 0.35, ease: EASE }}
-              >
-                <Reveal>
-                  <ProjectCard project={project} />
-                </Reveal>
-              </motion.div>
-            ))}
-          </AnimatePresence>
-        </div>
+        {visible.length > 0 ? (
+          <div className="grid gap-6 sm:grid-cols-2 xl:grid-cols-3">
+            <AnimatePresence mode="popLayout" initial={false}>
+              {visible.map((project) => (
+                <motion.div
+                  key={project.slug}
+                  layout
+                  initial={{ opacity: 0, scale: 0.96 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.96 }}
+                  transition={{ duration: 0.35, ease: EASE }}
+                >
+                  <Reveal>
+                    <ProjectCard project={project} />
+                  </Reveal>
+                </motion.div>
+              ))}
+            </AnimatePresence>
+          </div>
+        ) : (
+          !loading && (
+            <div className="rounded-[1.5rem] border border-dashed border-line bg-surface/40 px-6 py-14 text-center sm:px-10">
+              <p className="label text-muted">Portfolio</p>
+              <h2 className="display mt-4 text-[2rem] sm:text-[2.6rem]">
+                {content.portfolio.all === "All" ? "No projects yet." : "Belum ada project."}
+              </h2>
+              <p className="mx-auto mt-3 max-w-[42ch] text-muted">
+                {content.portfolio.all === "All"
+                  ? "New projects will appear here once they are published from the CMS."
+                  : "Project baru akan muncul di sini setelah dipublikasikan dari CMS."}
+              </p>
+            </div>
+          )
+        )}
       </section>
 
       <section className="container-x mt-24 md:mt-36">
